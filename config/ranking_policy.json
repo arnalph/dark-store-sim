@@ -1,0 +1,7 @@
+{
+  "sku_process_time": 8.5,
+  "row_change_penalty": 12.0,
+  "restock_delay_multiplier": 2.8,
+  "cooler_row_constant": 15.0,
+  "backlog_threshold_seconds": 180
+}

@@ -1,0 +1,128 @@
+layout:
+  rows: 6
+  cols: 5
+  cooler_rule: last_row
+
+special_skus:
+  - Milk
+  - Yogurt
+  - Butter
+  - Cheese
+  - Chicken
+
+timing:
+  switch_sku_seconds: 0.4
+  switch_row_seconds: 1.2
+  picker_speed_cells_per_second: 1.2
+
+inventory:
+  - name: Milk
+    units: 15
+  - name: Yogurt
+    units: 12
+  - name: Butter
+    units: 10
+  - name: Cheese
+    units: 8
+  - name: Bread
+    units: 20
+  - name: Chicken
+    units: 13
+  - name: Eggs
+    units: 18
+  - name: Juice
+    units: 14
+  - name: Cereal
+    units: 16
+  - name: Pasta
+    units: 22
+  - name: Rice
+    units: 25
+  - name: Chips
+    units: 30
+  - name: Soda
+    units: 28
+  - name: Water
+    units: 40
+  - name: Coffee
+    units: 12
+  - name: Tea
+    units: 15
+  - name: Chocolate
+    units: 20
+  - name: Biscuits
+    units: 18
+  - name: Jam
+    units: 10
+  - name: Honey
+    units: 8
+  - name: Nuts
+    units: 14
+  - name: Beans
+    units: 22
+  - name: Soup
+    units: 16
+  - name: Tuna
+    units: 12
+  - name: Sauce
+    units: 18
+  - name: Oil
+    units: 15
+  - name: Vinegar
+    units: 10
+  - name: Salt
+    units: 30
+  - name: Pepper
+    units: 25
+  - name: Sugar
+    units: 20
+  - name: Flour
+    units: 18
+
+restocking:
+  threshold: 3
+  restock_duration_seconds: 8
+  units_to_add: 20
+
+pickers:
+  initial_count: 5
+
+generator:
+  basket_size_weights:
+    1: 0.20
+    2: 0.30
+    3: 0.25
+    4: 0.15
+    5: 0.10
+  sku_popularity_weights:
+    Milk: 1.50
+    Yogurt: 1.20
+    Butter: 0.90
+    Cheese: 0.90
+    Bread: 1.80
+    Chicken: 1.10
+    Eggs: 1.40
+    Juice: 1.00
+    Cereal: 1.10
+    Pasta: 1.20
+    Rice: 1.20
+    Chips: 1.30
+    Soda: 1.30
+    Water: 1.50
+    Coffee: 1.00
+    Tea: 0.80
+    Chocolate: 1.00
+    Biscuits: 1.00
+    Jam: 0.70
+    Honey: 0.60
+    Nuts: 0.80
+    Beans: 1.00
+    Soup: 0.90
+    Tuna: 0.80
+    Sauce: 0.90
+    Oil: 0.70
+    Vinegar: 0.50
+    Salt: 0.70
+    Pepper: 0.60
+    Sugar: 0.80
+    Flour: 0.70

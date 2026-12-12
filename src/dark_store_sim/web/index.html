@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dark Store Simulation</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Discrete-event warehouse lab</p>
+        <h1>Dark Store Simulation</h1>
+      </div>
+      <span id="connection" class="pill">Connecting</span>
+    </header>
+    <main>
+      <div id="error" class="error" role="alert" hidden></div>
+      <section class="panel controls">
+        <h2>Simulation controls</h2>
+        <div class="control-row">
+          <label>Seed <input id="seed" type="number" value="42"></label>
+          <label>Time scale <input id="time-scale" type="number" value="1" min="0.1" step="0.1"></label>
+          <button id="start">Start</button>
+          <button id="step">Step</button>
+          <button id="auto" class="secondary">Auto-Step: Off</button>
+          <button id="stop" class="secondary">Stop</button>
+        </div>
+        <div class="control-row">
+          <label>SKU seconds <input id="sku-time" type="number" min="0.1" step="0.1" value="8.5"></label>
+          <label>Row penalty <input id="row-penalty" type="number" min="0" step="1" value="12"></label>
+          <label>Restock multiplier <input id="restock-multiplier" type="number" min="1" step="0.1" value="2.8"></label>
+          <label>Cooler penalty <input id="cooler-penalty" type="number" min="0" step="1" value="15"></label>
+          <label>Backlog threshold <input id="backlog-threshold" type="number" min="0" step="10" value="180"></label>
+          <button id="save-policy" class="secondary">Save policy</button>
+        </div>
+        <div class="control-row">
+          <button id="reset" class="danger">Reset database</button>
+          <button id="confirm-reset" class="danger" hidden>Confirm reset</button>
+          <button id="export" class="secondary">Export Parquet</button>
+          <button id="optimize" class="secondary">Optimize slotting</button>
+          <span id="slotting-result" class="muted"></span>
+        </div>
+      </section>
+
+      <section class="kpis">
+        <article class="panel"><span>Simulated time</span><strong id="sim-time">0.0s</strong></article>
+        <article class="panel"><span>Orders pending</span><strong id="pending-count">0</strong></article>
+        <article class="panel"><span>Orders picking</span><strong id="picking-count">0</strong></article>
+        <article class="panel"><span>Completed / failed</span><strong><span id="completed-count">0</span> / <span id="failed-count">0</span></strong></article>
+        <article class="panel"><span>Ranking mode</span><strong id="mode">FIFO</strong></article>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">Live inventory</p><h2>Warehouse grid</h2></div><span id="grid-size" class="muted"></span></div>
+        <div id="warehouse-grid" class="warehouse-grid"></div>
+      </section>
+
+      <section class="two-col">
+        <article class="panel">
+          <div class="section-heading"><div><p class="eyebrow">Demand</p><h2>SKU picks</h2></div></div>
+          <canvas id="sku-chart" height="220" aria-label="SKU demand chart"></canvas>
+        </article>
+        <article class="panel">
+          <div class="section-heading"><div><p class="eyebrow">Operations</p><h2>Minute KPIs</h2></div></div>
+          <canvas id="kpi-chart" height="220" aria-label="Minute KPI chart"></canvas>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">Spatial analytics</p><h2>Pick heatmaps</h2></div></div>
+        <div class="heatmap-pair">
+          <div><h3>Before slotting</h3><div id="heat-before" class="heatmap"></div></div>
+          <div><h3>After slotting</h3><div id="heat-after" class="heatmap"></div></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">Live activity</p><h2>Orders</h2></div><button id="refresh" class="secondary">Refresh data</button></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Order</th><th>Status</th><th>Lines</th><th>ETC</th><th>Delays</th><th>Reason</th></tr></thead><tbody id="orders-body"></tbody></table>
+        </div>
+      </section>
+      <section class="two-col">
+        <article class="panel"><h2>Restocks</h2><div id="restocks" class="feed"></div></article>
+        <article class="panel"><h2>Recent events</h2><div id="events" class="feed"></div></article>
+      </section>
+    </main>
+    <footer>All simulation state is measured in relative simulation time.</footer>
+  </body>
+</html>

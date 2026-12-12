@@ -78,7 +78,7 @@ For a production-grade deployment:
 1. Clone the repository  
 2. Install dependencies:
    ```bash
-   pip install -r requirements.txt
+   pip install -r legacy/requirements.txt
    
 3. Configure your Supabase credentials in the `.env` or YAML configuration layer
 4. Run the simulator:

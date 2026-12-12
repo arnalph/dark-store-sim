@@ -96,16 +96,16 @@ IF restock_rows_in_order is non-empty:
 ### 3.5 Complete Formula (pseudo-code)
 ```python
 def calc_etc(order, policy, restocking_rows):
-    n   = len(order.skus)
+    n = len(order.skus)
     rows = {sku.row for sku in order.skus}
 
-    base      = n * policy["sku_process_time"]
-    row_pen   = max(0, len(rows) - 1) * policy["row_change_penalty"]
-    cool_pen  = len(rows & set(policy["cooler_rows"])) * policy["cooler_row_constant"]
+    base = n * policy["sku_process_time"]
+    row_pen = max(0, len(rows) - 1) * policy["row_change_penalty"]
+    cool_pen = len(rows & set(policy["cooler_rows"])) * policy["cooler_row_constant"]
 
     etc = base + row_pen + cool_pen
 
-    if rows & restocking_rows:          # one-end access hit
+    if rows & restocking_rows:  # one-end access hit
         etc *= policy["restock_delay_multiplier"]
 
     return round(etc, 1)

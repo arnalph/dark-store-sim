@@ -1,0 +1,16 @@
+# Default HTTP reverse proxy. To enable automatic HTTPS, replace ":80" with
+# your DNS name (for example, sim.example.com), point its A/AAAA records at
+# this VM, and allow inbound TCP ports 80 and 443 in the GCP firewall.
+:80 {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	reverse_proxy dark-store-sim:8000
+}

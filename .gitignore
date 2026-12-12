@@ -4,7 +4,15 @@ dark_store.db-shm
 dark_store.db-wal
 
 # Python environment & cache
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
 __pycache__/
 *.pyc
 .env
 .streamlit/secrets.toml
+*.db
+*.db-wal
+*.db-shm
+exports/

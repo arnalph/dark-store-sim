@@ -1,0 +1,65 @@
+{
+  "description": "Formula references and legacy distributional bounds; not a seeded golden snapshot.",
+  "etc_policy": {
+    "sku_process_time": 8.5,
+    "row_change_penalty": 12.0,
+    "restock_delay_multiplier": 2.8,
+    "cooler_row_constant": 15.0
+  },
+  "etc_cases": [
+    {
+      "name": "single ambient item",
+      "item_count": 1,
+      "distinct_rows": 1,
+      "cooler_row_touched": false,
+      "restocking_row_touched": false,
+      "expected_seconds": 8.5
+    },
+    {
+      "name": "two rows with cooler",
+      "item_count": 2,
+      "distinct_rows": 2,
+      "cooler_row_touched": true,
+      "restocking_row_touched": false,
+      "expected_seconds": 44.0
+    },
+    {
+      "name": "two rows with restocking delay",
+      "item_count": 2,
+      "distinct_rows": 2,
+      "cooler_row_touched": false,
+      "restocking_row_touched": true,
+      "expected_seconds": 81.2
+    }
+  ],
+  "manhattan_cases": [
+    {
+      "name": "same row",
+      "start": [0, 0],
+      "end": [0, 4],
+      "expected_distance_cells": 4,
+      "expected_travel_seconds": 3.3333333333
+    },
+    {
+      "name": "opposite corners",
+      "start": [0, 0],
+      "end": [5, 4],
+      "expected_distance_cells": 9,
+      "expected_travel_seconds": 7.5
+    }
+  ],
+  "legacy_distributional_reference_bounds": {
+    "basket_size": {
+      "minimum": 1,
+      "maximum": 5
+    },
+    "basket_size_probability": {
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "sku_weight": {
+      "minimum": 0.5,
+      "maximum": 1.8
+    }
+  }
+}

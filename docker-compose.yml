@@ -1,0 +1,39 @@
+services:
+  dark-store-sim:
+    image: ${DARK_STORE_IMAGE:-dark-store-sim:local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      DARK_STORE_DB_PATH: /data/dark_store.sqlite3
+      DARK_STORE_CONFIG_DIR: /app/config
+      DARK_STORE_EXPORT_DIR: /data/exports
+      DARK_STORE_STATIC_DIR: /app/src/dark_store_sim/web
+      DARK_STORE_EXPORT_MAX_ROWS_PER_CHUNK: ${EXPORT_MAX_ROWS_PER_CHUNK:-10000}
+      DARK_STORE_GCS_BUCKET: ${DARK_STORE_GCS_BUCKET:-}
+    volumes:
+      - sim_data:/data
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    mem_limit: 128m
+    depends_on:
+      dark-store-sim:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  sim_data:
+  caddy_data:
+  caddy_config:
